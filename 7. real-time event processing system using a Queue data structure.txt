@@ -1,0 +1,57 @@
+#include <iostream>
+#include <queue>
+#include <string>
+using namespace std;
+
+struct Event {
+    int id;
+    string desc;
+};
+
+int main() {
+    queue<Event> events;
+    int id = 1, ch;
+    while (true) {
+        cout << "\n1.Add  2.Process  3.Display  4.Cancel  0.Exit\nChoice: ";
+        cin >> ch;
+        if (ch == 0) break;
+
+        if (ch == 1) {
+            cin.ignore();
+            string d;
+            cout << "Enter event: ";
+            getline(cin, d);
+            events.push({id++, d});
+        }
+        else if (ch == 2) {
+            if (events.empty()) cout << "No events.\n";
+            else {
+                cout << "Processed: " << events.front().desc << "\n";
+                events.pop();
+            }
+        }
+        else if (ch == 3) {
+            if (events.empty()) cout << "No pending events.\n";
+            else {
+                queue<Event> temp = events;
+                cout << "Pending:\n";
+                while (!temp.empty()) {
+                    cout << temp.front().id << ": " << temp.front().desc << "\n";
+                    temp.pop();
+                }
+            }
+        }
+        else if (ch == 4) {
+            int cid; cout << "Enter ID: "; cin >> cid;
+            queue<Event> temp; bool found = false;
+            while (!events.empty()) {
+                if (events.front().id == cid) found = true;
+                else temp.push(events.front());
+                events.pop();
+            }
+            events = temp;
+            cout << (found ? "Canceled.\n" : "Not found.\n");
+        }
+    }
+    return 0;
+}

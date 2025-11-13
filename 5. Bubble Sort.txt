@@ -1,0 +1,12 @@
+def bubble_sort(salaries):
+    n = len(salaries)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if salaries[j] > salaries[j + 1]:
+                salaries[j], salaries[j + 1] = salaries[j + 1], salaries[j]
+
+salaries = [55000.50, 72000.75, 48000.25, 91000.00, 66000.80, 85000.40, 97000.90, 43000.00]
+bubble_sort(salaries)
+
+print("Salaries in Ascending Order:", salaries)
+print("Top 5 Highest Salaries:", salaries[-5:][::-1])

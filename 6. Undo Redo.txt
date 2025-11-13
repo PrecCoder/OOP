@@ -1,0 +1,37 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Change {
+    bool insert; size_t pos; string text;
+};
+
+int main() {
+    string doc = "";
+    stack<Change> undo, redo;
+    int ch; size_t pos; string txt;
+    while (true) {
+        cout << "\n1.Insert  2.Delete  3.Undo  4.Redo  5.Show  0.Exit\nChoice: ";
+        cin >> ch; if (ch==0) break;
+        if (ch==1) {
+            cout<<"Pos:";cin>>pos;cin.ignore();cout<<"Text:";getline(cin,txt);
+            doc.insert(pos,txt); undo.push({true,pos,txt}); while(!redo.empty()) redo.pop();
+        } 
+        else if (ch==2) {
+            cout<<"Pos:";cin>>pos;cout<<"Len:";size_t len;cin>>len;
+            string del=doc.substr(pos,len); doc.erase(pos,len);
+            undo.push({false,pos,del}); while(!redo.empty()) redo.pop();
+        } 
+        else if (ch==3 && !undo.empty()) {
+            auto c=undo.top(); undo.pop();
+            if(c.insert){ doc.erase(c.pos,c.text.size()); redo.push({true,c.pos,c.text}); }
+            else{ doc.insert(c.pos,c.text); redo.push({false,c.pos,c.text}); }
+        } 
+        else if (ch==4 && !redo.empty()) {
+            auto c=redo.top(); redo.pop();
+            if(c.insert){ doc.insert(c.pos,c.text); undo.push({true,c.pos,c.text}); }
+            else{ doc.erase(c.pos,c.text.size()); undo.push({false,c.pos,c.text}); }
+        } 
+        else if (ch==5) cout<<"Doc: \""<<doc<<"\"\n";
+        else cout<<"Invalid or empty.\n";
+    }
+}

@@ -1,0 +1,60 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class CircularQueue {
+    string events[5];
+    int front, rear, size, capacity;
+public:
+    CircularQueue(int cap = 5) {
+        capacity = cap; front = 0; rear = -1; size = 0;
+    }
+    bool isFull() { return size == capacity; }
+    bool isEmpty() { return size == 0; }
+
+    void addEvent(string e) {
+        if (isFull()) { cout << "Queue full!\n"; return; }
+        rear = (rear + 1) % capacity;
+        events[rear] = e; size++;
+        cout << "Event added.\n";
+    }
+
+    void processEvent() {
+        if (isEmpty()) { cout << "No events.\n"; return; }
+        cout << "Processed: " << events[front] << "\n";
+        front = (front + 1) % capacity; size--;
+    }
+
+    void displayEvents() {
+        if (isEmpty()) { cout << "No pending events.\n"; return; }
+        cout << "Pending events:\n";
+        for (int i = 0; i < size; i++)
+            cout << "- " << events[(front + i) % capacity] << "\n";
+    }
+
+    void cancelEvent(string e) {
+        if (isEmpty()) { cout << "No events.\n"; return; }
+        int i, idx = -1;
+        for (i = 0; i < size; i++)
+            if (events[(front + i) % capacity] == e) { idx = (front + i) % capacity; break; }
+        if (idx == -1) { cout << "Event not found.\n"; return; }
+        for (i = idx; i != rear; i = (i + 1) % capacity)
+            events[i] = events[(i + 1) % capacity];
+        rear = (rear - 1 + capacity) % capacity; size--;
+        cout << "Event cancelled.\n";
+    }
+};
+
+int main() {
+    CircularQueue q;
+    int ch; string e;
+    while (true) {
+        cout << "\n1.Add 2.Process 3.Display 4.Cancel 5.Exit\n> ";
+        cin >> ch; cin.ignore();
+        if (ch == 1) { cout << "Enter event: "; getline(cin, e); q.addEvent(e); }
+        else if (ch == 2) q.processEvent();
+        else if (ch == 3) q.displayEvents();
+        else if (ch == 4) { cout << "Enter event to cancel: "; getline(cin, e); q.cancelEvent(e); }
+        else break;
+    }
+}

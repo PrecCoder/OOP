@@ -1,0 +1,25 @@
+def binary_search(account_ids, target_id):
+    low = 0
+    high = len(account_ids) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+        if account_ids[mid] == target_id:
+            return mid  # Found the ID, return its position
+        elif account_ids[mid] < target_id:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    return -1  # ID not found
+
+
+customer_ids = [101, 105, 109, 112, 120, 130, 145, 150]  # Sorted list of IDs
+search_id = int(input("Enter the customer account ID to search: "))
+
+result = binary_search(customer_ids, search_id)
+
+if result != -1:
+    print(f"Customer ID {search_id} found at position {result}.")
+else:
+    print(f"Customer ID {search_id} not found.")

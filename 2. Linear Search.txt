@@ -1,0 +1,16 @@
+def linear_search(account_ids, target_id):
+    for i in range(len(account_ids)):
+        if account_ids[i] == target_id:
+            return i  # return index if found
+    return -1  # return -1 if not found
+
+customer_accounts = [1023, 2045, 3567, 4789, 5123, 6980]
+
+target = int(input("Enter customer account ID to search: "))
+
+result = linear_search(customer_accounts, target)
+
+if result != -1:
+    print(f"Customer account ID {target} found at position {result + 1}.")
+else:
+    print(f"Customer account ID {target} not found in the list.")

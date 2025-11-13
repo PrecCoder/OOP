@@ -1,0 +1,21 @@
+library_data = {
+"M001":["Book A","Book B"],"M002":["Book C"],"M003":[],
+"M004":["Book A","Book A"],"M005":[], "M006":["Book B","Book D"]
+}
+
+# Average books borrowed
+avg = sum(len(b) for b in library_data.values()) / len(library_data)
+print(avg)
+
+# Count book frequency
+from collections import Counter
+all_books = [b for books in library_data.values() for b in books]
+book_count = Counter(all_books)
+
+# Most & least borrowed
+most = max(book_count, key=book_count.get)
+least = min(book_count, key=book_count.get)
+
+print(most)
+print(least)
+print("most frequently borrowed", most)
